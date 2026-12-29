@@ -145,6 +145,7 @@ O LifePlan é instalável em Android e desktop. O Service Worker faz cache dos r
 > **Importante:** nesta versão (MVP), novas alterações **não** são sincronizadas offline. Quando o usuário fica sem conexão, um aviso é exibido claramente no topo da tela e os dados já sincronizados no servidor permanecem preservados.
 
 ---
+[Jackson Almeida - Linkedin](https://www.linkedin.com/in/jacksonadh)
 
 ## Integração com Código Primordial e Publicação
 
