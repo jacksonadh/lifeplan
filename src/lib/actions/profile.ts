@@ -4,7 +4,13 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { SAMPLE_STARTER_GOALS, SAMPLE_STARTER_HABITS } from "@/lib/constants";
 import { logAndReturnSafeError, type ActionResult } from "@/lib/errors";
-import { planningYearSchema, profileSchema } from "@/lib/validation/schemas";
+import {
+  onboardingSchema,
+  planningYearSchema,
+  profileSchema,
+  yearSchema,
+  type OnboardingInput,
+} from "@/lib/validation/schemas";
 
 async function requireUser() {
   const supabase = await createClient();
@@ -86,6 +92,8 @@ export async function createPlanningYear(input: unknown): Promise<ActionResult> 
 }
 
 export async function setActivePlanningYear(yearId: string, year: number): Promise<ActionResult> {
+  if (!yearSchema.safeParse(year).success) return { error: "Ano inválido." };
+
   try {
     const { supabase, user } = await requireUser();
     await supabase
@@ -116,25 +124,21 @@ export async function setActivePlanningYear(yearId: string, year: number): Promi
   }
 }
 
-export async function completeOnboarding(payload: {
-  name: string;
-  year: number;
-  firstGoalTitle?: string;
-  firstHabitTitle?: string;
-  loadSamples?: boolean;
-}): Promise<ActionResult> {
+export async function completeOnboarding(input: OnboardingInput): Promise<ActionResult> {
+  const parsed = onboardingSchema.safeParse(input);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Dados inválidos." };
+  }
+  const payload = parsed.data;
+
   try {
     const { supabase, user } = await requireUser();
-    const cleanName = payload.name.trim();
-    if (cleanName.length < 2) {
-      return { error: "Informe seu nome com pelo menos 2 caracteres." };
-    }
 
     await supabase
       .from("profiles")
       .upsert({
         id: user.id,
-        name: cleanName,
+        name: payload.name,
         email: user.email ?? null,
         avatar_url: (user.user_metadata?.avatar_url as string | undefined) ?? null,
         onboarding_completed: true,
@@ -165,21 +169,21 @@ export async function completeOnboarding(payload: {
     if (payload.loadSamples) {
       await seedStarterDataForUser(supabase, user.id, planningYear.id, payload.year);
     } else {
-      if (payload.firstGoalTitle && payload.firstGoalTitle.trim().length >= 2) {
+      if (payload.firstGoalTitle && payload.firstGoalTitle.length >= 2) {
         await supabase.from("goals").insert({
           user_id: user.id,
           planning_year_id: planningYear.id,
-          title: payload.firstGoalTitle.trim(),
+          title: payload.firstGoalTitle,
           status: "in_progress",
           priority: "high",
           progress: 0,
           use_milestone_progress: true,
         });
       }
-      if (payload.firstHabitTitle && payload.firstHabitTitle.trim().length >= 2) {
+      if (payload.firstHabitTitle && payload.firstHabitTitle.length >= 2) {
         await supabase.from("habits").insert({
           user_id: user.id,
-          title: payload.firstHabitTitle.trim(),
+          title: payload.firstHabitTitle,
           frequency: "daily",
           days_of_week: [0, 1, 2, 3, 4, 5, 6],
           weekly_target: 7,
@@ -200,6 +204,8 @@ export async function completeOnboarding(payload: {
 }
 
 export async function loadSampleStarterData(planningYearId: string, year: number): Promise<ActionResult> {
+  if (!yearSchema.safeParse(year).success) return { error: "Ano inválido." };
+
   try {
     const { supabase, user } = await requireUser();
     await seedStarterDataForUser(supabase, user.id, planningYearId, year);

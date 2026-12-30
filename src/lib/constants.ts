@@ -112,7 +112,7 @@ export const MONTHS_SHORT_PT = [
 
 export const SAMPLE_STARTER_GOALS = [
   {
-    title: "Conseguir um emprego como desenvolvedor pleno",
+    title: "Evoluir na carreira profissional",
     description:
       "Evoluir conhecimentos técnicos, portfólio e preparação para conquistar uma nova oportunidade.",
     categorySlug: "carreira",

@@ -126,7 +126,7 @@ export function OnboardingClient({ defaultName, defaultYear }: OnboardingClientP
                       id="firstGoal"
                       value={firstGoalTitle}
                       onChange={(e) => setFirstGoalTitle(e.target.value)}
-                      placeholder="Ex.: Conseguir um emprego como desenvolvedor pleno"
+                      placeholder="Ex.: Evoluir na carreira profissional"
                     />
                   </div>
                   <div className="space-y-1.5">

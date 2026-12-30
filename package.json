@@ -5,7 +5,7 @@
   "description": "LifePlan — Aplicativo de planejamento pessoal, metas e hábitos do ecossistema Código Primordial.",
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/seed-owner-2027.mjs --if-configured && next build",
+    "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
@@ -34,7 +34,7 @@
     "recharts": "^2.15.0",
     "sonner": "^1.7.1",
     "tailwind-merge": "^2.6.0",
-    "zod": "^3.24.1"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.10.5",
@@ -43,9 +43,13 @@
     "autoprefixer": "^10.4.20",
     "eslint": "^9.18.0",
     "eslint-config-next": "^15.1.6",
-    "postcss": "^8.5.1",
+    "postcss": "^8.5.35",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.3",
-    "vitest": "^2.1.8"
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "postcss": "$postcss"
   }
 }
