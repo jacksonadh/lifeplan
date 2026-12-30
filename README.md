@@ -154,3 +154,13 @@ O LifePlan é instalável em Android e desktop. O Service Worker faz cache dos r
 
 - **Subdomínio e deploy (Vercel):** configure o registro DNS `CNAME` `lifeplan` apontando para o destino fornecido pela Vercel, adicione as variáveis `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `NEXT_PUBLIC_APP_URL=https://lifeplan.codigoprimordial.com`, e libere `https://lifeplan.codigoprimordial.com/auth/callback` nas Redirect URLs do Supabase Auth.
 - **Card na home do Código Primordial:** consulte o snippet pronto em [docs/CODIGOPRIMORDIAL_INTEGRATION.md](docs/CODIGOPRIMORDIAL_INTEGRATION.md).
+
+---
+
+## Contribuindo
+
+Contribuições são bem-vindas! Veja o [CONTRIBUTING.md](CONTRIBUTING.md). Para relatar uma falha de segurança, siga o [SECURITY.md](SECURITY.md).
+
+## Licença
+
+Distribuído sob a [licença MIT](LICENSE).
