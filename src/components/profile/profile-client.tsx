@@ -4,8 +4,6 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import {
   LogOut,
-  Monitor,
-  Smartphone,
   Sparkles,
   User as UserIcon,
 } from "lucide-react";
@@ -18,6 +16,7 @@ import {
   updateProfile,
 } from "@/lib/actions/profile";
 import { createClient } from "@/lib/supabase/client";
+import { InstallAppCard } from "@/components/profile/install-app-card";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -185,38 +184,7 @@ export function ProfileClient({
         </CardContent>
       </Card>
 
-      {/* PWA Install Guide */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Instalar como aplicativo (PWA)</CardTitle>
-          <CardDescription>
-            Use o LifePlan diretamente na tela inicial do celular ou no desktop.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border bg-muted/30 p-4 text-sm">
-            <p className="mb-1.5 flex items-center gap-2 font-semibold">
-              <Smartphone className="h-4 w-4 text-primary" />
-              Android (Chrome)
-            </p>
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              Toque no menu de três pontos no canto superior direito e selecione{" "}
-              <strong>“Adicionar à tela inicial”</strong> ou{" "}
-              <strong>“Instalar aplicativo”</strong>.
-            </p>
-          </div>
-          <div className="rounded-xl border bg-muted/30 p-4 text-sm">
-            <p className="mb-1.5 flex items-center gap-2 font-semibold">
-              <Monitor className="h-4 w-4 text-primary" />
-              Desktop (Chrome / Edge)
-            </p>
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              Clique no ícone de instalação na barra de endereços do navegador e
-              confirme para abrir o LifePlan em uma janela própria.
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+      <InstallAppCard />
 
       {/* Logout & Brand Footer */}
       <div className="flex flex-col gap-4 border-t pt-5 sm:flex-row sm:items-center sm:justify-between">

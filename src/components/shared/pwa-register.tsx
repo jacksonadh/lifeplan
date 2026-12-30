@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import { WifiOff } from "lucide-react";
+// Importado aqui para capturar o evento de instalação em qualquer página.
+import "@/lib/pwa-install";
 
 export function PwaRegister() {
   const [isOffline, setIsOffline] = React.useState(false);

@@ -1,4 +1,4 @@
-const CACHE_NAME = "lifeplan-static-v2";
+const CACHE_NAME = "lifeplan-static-v3";
 const STATIC_ASSETS = ["/offline", "/icons/icon-192.svg", "/icons/icon-512.svg"];
 
 self.addEventListener("install", (event) => {
