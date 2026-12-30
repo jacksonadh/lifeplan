@@ -80,7 +80,9 @@ lifeplan/
 │   └── sw.js
 ├── supabase/
 │   └── migrations/
-│       └── 20261229000001_initial_schema.sql
+│       ├── 20261229000001_initial_schema.sql
+│       ├── 20261229000002_planning_2027_schema.sql
+│       └── 20261230000001_security_hardening.sql
 └── src/
     ├── app/
     │   ├── (app)/          # Rotas protegidas (dashboard, goals, habits, planning, journal, reports, profile)
@@ -135,6 +137,7 @@ lifeplan/
 - `npm run lint` — verificação ESLint
 - `npm run typecheck` — verificação TypeScript (`tsc --noEmit`)
 - `npm test` — executa os testes unitários (Vitest)
+- `npm run seed:2027` — carrega um plano pessoal no banco; execute **somente na sua máquina**. Copie `scripts/owner-plan.example.json` para `scripts/owner-plan.local.json` (ignorado pelo Git). Nunca configure `SUPABASE_SERVICE_ROLE_KEY` na Vercel.
 
 ---
 

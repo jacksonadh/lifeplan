@@ -12,6 +12,9 @@ const inter = Inter({
   display: "swap",
 });
 
+// O nonce da CSP muda a cada requisição, então nenhuma página pode ser estática.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: {
     default: `${APP_NAME} — Planejamento Pessoal`,

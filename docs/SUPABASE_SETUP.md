@@ -12,13 +12,15 @@ Este guia descreve como preparar o banco de dados, as políticas de segurança (
 
 > **Atenção:** nunca use a chave `service_role` no frontend ou em variáveis `NEXT_PUBLIC_*`.
 
-## 2. Executar a migration inicial
+## 2. Executar as migrations
 
 1. No painel do Supabase, abra **SQL Editor**.
-2. Copie todo o conteúdo de `supabase/migrations/20261229000001_initial_schema.sql`.
-3. Cole no SQL Editor e clique em **Run**.
+2. Execute, nesta ordem, o conteúdo de cada arquivo de `supabase/migrations/`:
+   - `20261229000001_initial_schema.sql`
+   - `20261229000002_planning_2027_schema.sql`
+   - `20261230000001_security_hardening.sql`
 
-O script criará:
+Os scripts criarão:
 - Tabelas: `profiles`, `planning_years`, `categories`, `goals`, `goal_milestones`, `habits`, `habit_logs`, `journal_entries`.
 - Trigger `on_auth_user_created` para criar automaticamente o perfil no primeiro login.
 - Triggers `updated_at` para manter timestamps atualizados.
@@ -46,6 +48,9 @@ O script criará:
    - **Redirect URLs:**
      - `http://localhost:3000/auth/callback`
      - `https://lifeplan.codigoprimordial.com/auth/callback`
+
+4. Em **Authentication > Providers**, desative **Email** (o app usa apenas Google).
+5. Não use curingas (`*`) nas Redirect URLs de produção.
 
 ## 4. Verificar isolamento entre usuários (RLS)
 

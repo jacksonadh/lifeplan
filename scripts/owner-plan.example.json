@@ -1,0 +1,45 @@
+{
+  "planning": {
+    "year": 2027,
+    "title": "Meu Planejamento 2027",
+    "description": "Descrição do planejamento anual.",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31"
+  },
+  "goals": [
+    {
+      "seed_key": "2027:meta-01-exemplo",
+      "categorySlug": "educacao",
+      "title": "Aprender uma nova habilidade",
+      "description": "Meta fictícia de exemplo.",
+      "priority": "medium",
+      "due_date": "2027-12-31",
+      "milestones": [
+        {
+          "seed_key": "m01-s01",
+          "title": "Escolher o tema"
+        },
+        {
+          "seed_key": "m01-s02",
+          "title": "Concluir o primeiro curso"
+        }
+      ]
+    }
+  ],
+  "habits": [
+    {
+      "seed_key": "2027:habito-01-exemplo",
+      "title": "Estudar",
+      "description": "Hábito fictício de exemplo.",
+      "categorySlug": "educacao",
+      "goalSeedKey": "2027:meta-01-exemplo",
+      "frequency": "weekly",
+      "days_of_week": [],
+      "weekly_target": 3,
+      "monthly_target": null,
+      "target_unit": "vezes",
+      "active": true,
+      "notes": null
+    }
+  ]
+}

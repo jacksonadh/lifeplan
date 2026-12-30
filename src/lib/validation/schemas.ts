@@ -28,7 +28,7 @@ export const habitSchema = z.object({
   category_id: z.string().uuid().optional().nullable(),
   goal_id: z.string().uuid().optional().nullable(),
   frequency: z.enum(["daily", "weekly", "custom"]).default("daily"),
-  days_of_week: z.array(z.number().int().min(0).max(6)).default([0, 1, 2, 3, 4, 5, 6]),
+  days_of_week: z.array(z.number().int().min(0).max(6)).max(7).default([0, 1, 2, 3, 4, 5, 6]),
   weekly_target: z.coerce.number().int().min(1).max(7).default(7),
   active: z.boolean().default(true),
 });
@@ -48,6 +48,16 @@ export const profileSchema = z.object({
   default_planning_year: z.coerce.number().int().min(2020).max(2100).optional(),
 });
 
+export const yearSchema = z.number().int().min(2020).max(2100);
+
+export const onboardingSchema = z.object({
+  name: z.string().trim().min(2, "Informe seu nome com pelo menos 2 caracteres.").max(100),
+  year: yearSchema,
+  firstGoalTitle: z.string().trim().max(120).optional(),
+  firstHabitTitle: z.string().trim().max(120).optional(),
+  loadSamples: z.boolean().optional(),
+});
+
 export const planningYearSchema = z.object({
   year: z.coerce.number().int().min(2020).max(2100),
   title: z.string().trim().min(2, "Informe um título para o ano.").max(120),
@@ -58,4 +68,5 @@ export type MilestoneInput = z.infer<typeof milestoneSchema>;
 export type HabitInput = z.infer<typeof habitSchema>;
 export type JournalEntryInput = z.infer<typeof journalEntrySchema>;
 export type ProfileInput = z.infer<typeof profileSchema>;
+export type OnboardingInput = z.infer<typeof onboardingSchema>;
 export type PlanningYearInput = z.infer<typeof planningYearSchema>;
